@@ -1,6 +1,6 @@
 # Maintenance
 
-DevGuard RTL is at version 0.3.1. External adoption is not yet documented.
+DevGuard RTL is at version 0.4.0. External adoption is not yet documented.
 
 - Triage incoming reports weekly. Prioritize issues preventing use and confirmed regressions.
 - Classify findings as confirmed, intentional, false positive or requiring design review.

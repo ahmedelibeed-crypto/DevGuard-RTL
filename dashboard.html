@@ -1,66 +1,60 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevGuard RTL • إدارة الفحوص</title>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevGuard RTL — Review workspace</title>
 <style>
-*{box-sizing:border-box}body{--bg:#f2f5fa;--card:white;--ink:#162442;--soft:#536582;--line:#dae2ef;--accent:#4054db;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif;margin:0}
-body.dark{color-scheme:dark;--bg:#0c1221;--card:#151f34;--ink:#eff5ff;--soft:#adc0de;--line:#2b3953;--accent:#aab6ff}
-main{width:min(1050px,93%);margin:auto;padding:24px 0}header,nav,section,article{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:25px}
-strong{font-size:22px;letter-spacing:-.6px}strong i{color:var(--accent)}button,input,select{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--card);color:inherit;font:inherit;min-width:0;max-width:100%}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}#add{background:#4355de;color:white;border:none}section{background:radial-gradient(circle at 5% 130%,#17787d,transparent 48%),linear-gradient(125deg,#232e63,#182343);padding:24px;border-radius:21px;color:white;justify-content:space-between}h1{font-size:25px;margin:0 0 6px}section select{color:white;background:#ffffff12;border-color:#ffffff55}option{background:var(--card);color:var(--ink)}section small{color:#c4d3f8}
-aside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 24px}aside div,article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}aside div{color:var(--soft)}b{display:block;font-size:30px;color:var(--ink)}#pending{color:var(--accent)}#done{color:#139779}nav{margin-bottom:14px}input{flex:1}article{margin:9px 0}article div{flex:1;min-width:150px;overflow-wrap:anywhere}code{font:bold 14px monospace;color:var(--accent)}small{display:block;color:var(--soft);overflow-wrap:anywhere}footer{margin-top:22px;color:var(--soft);font-size:14px}progress{accent-color:#36d0ba;width:100%;height:8px}#notice{color:var(--accent)}@media(max-width:620px){aside div{padding:10px;font-size:13px}article select,section select{width:100%}nav{gap:6px}button,input,select{font-size:14px;padding:10px}section{padding:17px}strong{font-size:19px}}
-</style>
-<main><header><strong dir="ltr">◈ DevGuard <i>RTL</i></strong><button id="theme">الوضع الداكن</button></header>
-<section><div><h1>متابعة الفحوص</h1><small id="info"></small><progress id="meter" max="1"></progress></div><select id="project" aria-label="التقرير"></select></section>
-<aside><div>التنبيهات<b id="total"></b></div><div>قيد المتابعة<b id="pending"></b></div><div>تمت مراجعتها<b id="done"></b></div></aside>
-<nav><button id="add">＋ استيراد JSON</button><input type="file" hidden id="file" accept=".json"><button id="save">تصدير</button><button id="remove">حذف التقرير</button></nav>
-<nav><input id="search" placeholder="ابحث بالملف أو الرمز" aria-label="بحث"><select id="filter" aria-label="الحالة"><option value="">كل الحالات</option></select></nav>
-<div id="notice" role="status"></div><div id="list"></div><footer>تُحفظ المراجعات في هذا المتصفح عند توفر التخزين. تغيير الحالة لا يعدّل الكود. صدّر نسخة للاحتفاظ بها.</footer></main>
+*{box-sizing:border-box}body{--bg:#f3f6fb;--surface:#fff;--ink:#15233d;--muted:#657592;--line:#e0e7f1;--primary:#4355dc;--soft:#edf0ff;--green:#118669;--warn:#95600d;margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial,sans-serif}body.dark{color-scheme:dark;--bg:#0a1121;--surface:#111d31;--ink:#eaf0ff;--muted:#9aabc9;--line:#26344c;--primary:#a6b2ff;--soft:#202d50;--green:#62e6bd;--warn:#ffd085}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:0;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--primary)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--primary);outline-offset:2px}button:disabled{opacity:.45;cursor:default}a{color:var(--primary)}.shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--surface);border-inline-end:1px solid var(--line);padding:25px 20px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;direction:ltr}.brand img{width:36px;height:36px;border-radius:11px}.brand em{font-style:normal;color:var(--primary)}.nav{display:grid;gap:7px}.nav button{border:0;text-align:start;background:transparent;display:flex;align-items:center;gap:10px}.nav button.active{background:var(--soft);color:var(--primary);font-weight:700}.sideinfo{margin-top:auto;color:var(--muted);font-size:12px}.version{border-top:1px solid var(--line);padding-top:18px}.main{min-width:0;padding:28px 38px 45px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:25px}.crumb{color:var(--muted);font-size:13px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.headline{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px}.headline h1{margin:0;font-size:29px;letter-spacing:-.9px}.headline p{margin:4px 0 0;color:var(--muted)}.primary{background:#495be6;color:white;border-color:#495be6;font-weight:700}.primary:hover{background:#3549d2}.hero{background:radial-gradient(ellipse at 0% 100%,#146d76 0,transparent 50%),linear-gradient(120deg,#202d62,#172443 80%);color:#fff;padding:24px;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.65fr);gap:18px;align-items:center}.hero small{color:#c3d1f8}.hero h2{font-size:23px;margin:3px 0 12px;overflow-wrap:anywhere}.hero select{background:#ffffff18;border-color:#ffffff50;color:white;width:100%}.hero option{background:var(--surface);color:var(--ink)}.track{height:7px;width:100%;accent-color:#56e4ba}.hero .progressLabel{color:#dce6ff;font-size:12px;margin-top:5px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 22px}.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted);display:block}.metric b{display:block;font-size:31px;letter-spacing:-1px;margin:4px 0}.metric:nth-child(2) b{color:var(--warn)}.metric:nth-child(3) b{color:var(--green)}.panel{padding:20px;margin-top:12px}.panelhead,.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.panelhead h2{font-size:18px;margin:0}.filters{margin-top:15px}.filters input{flex:1}.items{margin-top:14px}.item{display:grid;grid-template-columns:79px minmax(0,1fr) minmax(125px,auto);gap:13px;align-items:center;border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.rule{color:var(--primary);background:var(--soft);border-radius:8px;padding:6px;text-align:center;font:700 12px monospace;direction:ltr}.item p{margin:0 0 5px;font-weight:600}.item small{color:var(--muted);display:block;direction:ltr;text-align:start;font:12px/1.5 monospace}.notice{color:var(--warn);margin-top:12px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.demoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.demoGrid pre{direction:ltr;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:12px}.mock{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:14px;direction:rtl;overflow:hidden}.mock b{display:block;font-size:16px}.bad{color:var(--warn)}.good{color:var(--green)}.demoGrid button{width:100%}.footer{margin:20px 0 0;color:var(--muted);font-size:12px}.mobilebrand{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:14px 18px;border-inline-end:none;border-bottom:1px solid var(--line);gap:12px}.sidebar .nav{display:flex}.sidebar .nav button{flex:1;justify-content:center}.sideinfo{display:none}.main{padding:20px 18px 32px}.top{margin-bottom:15px}.headline h1{font-size:23px}.hero{grid-template-columns:1fr;padding:19px}.metric{padding:12px}.metric b{font-size:25px}.metric small{font-size:12px}.item{grid-template-columns:65px minmax(0,1fr)}.item select{grid-column:1/-1;width:100%}.panel{padding:13px}.demoGrid{grid-template-columns:1fr}}@media(max-width:390px){.main{padding:16px 12px}.metrics{gap:6px}.metric{padding:10px}.tools button{padding:8px}.headline button{width:100%}.panelhead button{font-size:12px}.brand{font-size:17px}}
+</style></head>
+<body class="dark"><div class="shell">
+<aside class="sidebar"><div class="brand"><img src="assets/logo.png" alt="">DevGuard <em>RTL</em></div><nav class="nav"><button id="overview" class="active"><span aria-hidden="true">◈</span><span data-t="overview">Overview</span></button><button id="demoTab"><span aria-hidden="true">▷</span><span data-t="demo">Try demo</span></button></nav><div class="sideinfo"><p class="version">DevGuard RTL · 0.4.0</p><a href="https://github.com/ahmedelibeed-crypto/DevGuard-RTL" target="_blank" rel="noopener">GitHub ↗</a><p data-t="local">Your reports stay on this device.</p></div></aside>
+<main class="main"><div class="top"><span class="crumb" data-t="workspace">WORKSPACE / RTL REVIEW</span><div class="tools"><button id="language" aria-label="Language">العربية</button><button id="theme">☀ Light</button></div></div>
+<div id="view"><div class="headline"><div><h1 data-t="title">Review dashboard</h1><p data-t="subtitle">Inspect RTL findings and track your fixes.</p></div><button id="add" class="primary" data-t="import">＋ Import JSON</button><input type="file" hidden id="file" accept=".json"></div>
+<div class="hero"><div><small data-t="active">ACTIVE REPORT</small><h2 id="reportTitle"></h2><progress id="meter" class="track" max="1" value="0"></progress><div id="info" class="progressLabel"></div></div><div><label for="project" data-t="choose">Select report</label><select id="project"></select></div></div>
+<div class="metrics"><div class="metric"><small data-t="total">Total findings</small><b id="total">0</b><small data-t="detected">Detected by checks</small></div><div class="metric"><small data-t="pending">Pending review</small><b id="pending">0</b><small data-t="action">Needs attention</small></div><div class="metric"><small data-t="done">Reviewed</small><b id="done">0</b><small data-t="reviewed">Fixed or intentional</small></div></div>
+<section class="panel"><div class="panelhead"><h2 data-t="findings">Findings</h2><div class="tools"><button id="save" data-t="export">Export</button><button id="remove" data-t="delete">Delete report</button></div></div><div class="filters"><input id="search" aria-label="Search" placeholder="Search by file or rule"><select id="filter" aria-label="Status"><option value="">All statuses</option></select></div><div id="notice" class="notice" role="status"></div><div class="items" id="list"></div></section>
+<p class="footer" data-t="foot">Review states are saved locally. Changing a status does not edit your source code.</p></div>
+<section id="demoView" class="hidden"><div class="headline"><div><h1 data-t="demoTitle">Try a real RTL finding</h1><p data-t="demoSub">Compare the included scanner reports. No account or install required.</p></div></div><div class="demoGrid"><div class="panel"><h2 class="bad" data-t="before">Before · 3 findings</h2><div class="mock" dir="rtl"><b>المحاضرات</b><p style="margin-inline-start:40px">جدول الأسبوع</p></div><pre>&lt;html lang="ar"&gt;
+&lt;p style="margin-left:8px;text-align:right"&gt;
+  مرحبا
+&lt;/p&gt;</pre><button id="loadBefore" data-t="beforeOpen">Open before report</button></div><div class="panel"><h2 class="good" data-t="after">After · 0 findings</h2><div class="mock"><b>المحاضرات</b><p>جدول الأسبوع</p></div><pre>&lt;html lang="ar" dir="rtl"&gt;
+&lt;p style="margin-inline-end:8px;text-align:start"&gt;
+  مرحبا
+&lt;/p&gt;</pre><button id="loadAfter" data-t="afterOpen">Open after report</button></div></div><p class="muted" data-t="demoNote">These are sample reports generated by the Python scanner. Directional changes must be reviewed for the intended layout.</p></section>
+</main></div>
 <script>
-const $=id=>document.getElementById(id), states=['جديد','قيد الإصلاح','تم الإصلاح','مقصود']
-const demo={"scanned": 1, "issues": [{"file": "examples/App.tsx", "line": 1, "code": "RTL001", "message": "Review document direction", "status": 0}, {"file": "examples/App.tsx", "line": 1, "code": "RTL101", "message": "paddingLeft → review logical inline properties", "status": 0}, {"file": "examples/App.tsx", "line": 1, "code": "RTL102", "message": "Review start/end", "status": 0}], "name": "مثال تجريبي • React"}
-let db=[demo],idx=0
-try{db=JSON.parse(localStorage.dg3||'null')||db;document.body.classList.toggle('dark',localStorage.dgTheme==='dark')}catch{}
-function persist(){try{localStorage.dg3=JSON.stringify(db);localStorage.dgTheme=document.body.className}catch{$('notice').textContent='تعذّر الحفظ المحلي. صدّر التقرير قبل الإغلاق.'}}
+const $=id=>document.getElementById(id)
+const ar={overview:'نظرة عامة',demo:'جرّب الأداة',local:'تقاريرك محفوظة على جهازك.',workspace:'مساحة العمل / مراجعة RTL',title:'لوحة المراجعة',subtitle:'راجع تنبيهات الاتجاه وتابع الإصلاحات.',import:'＋ استيراد JSON',active:'التقرير الحالي',choose:'اختيار التقرير',total:'إجمالي التنبيهات',detected:'اكتشفها الفحص',pending:'قيد المتابعة',action:'تحتاج مراجعة',done:'تمت المراجعة',reviewed:'مصححة أو مقصودة',findings:'التنبيهات',export:'تصدير',delete:'حذف التقرير',foot:'تُحفظ الحالات محلياً. تغيير الحالة لا يغيّر الكود.',demoTitle:'جرّب مشكلة RTL حقيقية',demoSub:'قارن تقارير الأمثلة المرفقة دون تثبيت أو تسجيل.',before:'قبل • ٣ تنبيهات',after:'بعد • ٠ تنبيهات',beforeOpen:'فتح تقرير قبل',afterOpen:'فتح تقرير بعد',demoNote:'تقارير الأمثلة ناتجة عن فحص Python. راجع اتجاه العناصر وفق التصميم المقصود.'}
+const en=Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e=>[e.dataset.t,e.textContent]))
+let lang='en',db=[{name:'React · sample',scanned:1,issues:[{file:'examples/App.tsx',line:1,code:'RTL001',message:'Review document direction',status:0},{file:'examples/App.tsx',line:1,code:'RTL101',message:'paddingLeft → review logical inline properties',status:0},{file:'examples/App.tsx',line:1,code:'RTL102',message:'Review start/end',status:0}]}],idx=0
+const tr=(english,arabic)=>lang==='ar'?arabic:english
+const states=()=>lang==='ar'?['جديد','قيد الإصلاح','تم الإصلاح','مقصود']:['New','In progress','Fixed','Intentional']
+const valid=d=>d&&Number.isInteger(d.scanned)&&d.scanned>=0&&Array.isArray(d.issues)&&d.issues.every(x=>x&&['file','code','message'].every(k=>typeof x[k]==='string'))
+try{const saved=JSON.parse(localStorage.dg3||'null');if(Array.isArray(saved)&&saved.length&&saved.every(valid)){db=saved;for(const d of db)for(const x of d.issues)if(![0,1,2,3].includes(x.status))x.status=0}lang=localStorage.dgLang==='ar'?'ar':'en';if(localStorage.getItem('dgTheme')!==null)document.body.classList.toggle('dark',localStorage.dgTheme==='dark')}catch{}
+function persist(){try{localStorage.dg3=JSON.stringify(db);localStorage.dgTheme=document.body.className;localStorage.dgLang=lang}catch{$('notice').textContent=tr('Storage unavailable. Export before closing.','تعذّر الحفظ. صدّر التقرير قبل الإغلاق.')}}
 function menu(el,values){values.forEach((s,i)=>el.add(new Option(s,i)))}
-menu($('filter'),states)
+function localize(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';for(const e of document.querySelectorAll('[data-t]'))e.textContent=(lang==='ar'?ar:en)[e.dataset.t];$('language').textContent=tr('العربية','English');$('search').placeholder=tr('Search by file or rule','البحث بالملف أو الرمز');const val=$('filter').value;$('filter').replaceChildren(new Option(tr('All statuses','كل الحالات'),''));menu($('filter'),states());$('filter').value=val}
 function draw(){
- const d=db[idx],a=d.issues,n=a.filter(x=>x.status>=2).length
- $('theme').textContent=document.body.className?'الوضع الفاتح':'الوضع الداكن'
- $('project').replaceChildren();menu($('project'),db.map(x=>x.name));$('project').value=idx
- $('total').textContent=a.length;$('pending').textContent=a.length-n;$('done').textContent=n
- $('info').textContent='الملفات المفحوصة • '+d.scanned+'    |    '+(a.length?Math.round(n*100/a.length)+'٪ تمت مراجعتها':'لا توجد تنبيهات')
- $('meter').value=a.length?n/a.length:1
- $('remove').disabled=idx===0
- const list=$('list');list.replaceChildren()
- for(const x of a){
- if(($('filter').value!==''&&Number($('filter').value)!==x.status)||!JSON.stringify(x).toLowerCase().includes($('search').value.trim().toLowerCase()))continue
- const row=document.createElement('article')
- row.innerHTML='<code dir="ltr"></code><div><span dir="auto"></span><small dir="ltr"></small></div><select aria-label="حالة التنبيه"></select>'
- row.querySelector('code').textContent=x.code
- row.querySelector('span').textContent=x.message
- row.querySelector('small').textContent=x.file+(x.line?' • '+x.line:'')
- const s=row.lastChild;menu(s,states);s.value=x.status;s.onchange=()=>{x.status=+s.value;persist();draw()}
- list.append(row)
- }
- if(!list.children.length)list.textContent=a.length?'لا توجد نتائج مطابقة':'لا توجد تنبيهات مسجلة'
+const d=db[idx],a=d.issues,n=a.filter(x=>x.status>=2).length
+$('theme').textContent=document.body.classList.contains('dark')?tr('☀ Light','☀ فاتح'):tr('☾ Dark','☾ داكن')
+$('project').replaceChildren();menu($('project'),db.map(x=>x.name||'Report'));$('project').value=idx;$('reportTitle').textContent=d.name||'Report'
+$('total').textContent=a.length;$('pending').textContent=a.length-n;$('done').textContent=n;$('info').textContent=tr(d.scanned+' files scanned · '+(a.length?Math.round(n*100/a.length)+'% reviewed':'No findings'),d.scanned+' ملفات مفحوصة · '+(a.length?Math.round(n*100/a.length)+'٪ تمت مراجعتها':'لا توجد تنبيهات'));$('meter').value=a.length?n/a.length:1;$('remove').disabled=idx===0
+const list=$('list');list.replaceChildren();for(const x of a){if(($('filter').value!==''&&Number($('filter').value)!==x.status)||!JSON.stringify(x).toLowerCase().includes($('search').value.trim().toLowerCase()))continue;const row=document.createElement('article');row.className='item';row.innerHTML='<code class="rule"></code><div><p dir="auto"></p><small></small></div><select aria-label="Review status"></select>';row.querySelector('code').textContent=x.code;row.querySelector('p').textContent=x.message;row.querySelector('small').textContent=x.file+(x.line?' · '+x.line:'');const s=row.lastChild;menu(s,states());s.value=x.status;s.onchange=()=>{x.status=+s.value;persist();draw()};list.append(row)}
+if(!list.children.length)list.textContent=a.length?tr('No matching findings','لا توجد نتائج مطابقة'):tr('No findings recorded','لا توجد تنبيهات مسجلة')
 }
-function reset(){ $('filter').value='';$('search').value='';draw()}
+function reset(){$('filter').value='';$('search').value='';draw()}
+function showDemo(on){$('view').classList.toggle('hidden',on);$('demoView').classList.toggle('hidden',!on);$('overview').classList.toggle('active',!on);$('demoTab').classList.toggle('active',on)}
+$('overview').onclick=()=>showDemo(false);$('demoTab').onclick=()=>showDemo(true)
 $('theme').onclick=()=>{document.body.classList.toggle('dark');persist();draw()}
-$('project').onchange=e=>{idx=+e.target.value;reset()}
-$('filter').onchange=$('search').oninput=draw
+$('language').onclick=()=>{lang=lang==='en'?'ar':'en';localize();persist();draw()}
+$('project').onchange=e=>{idx=+e.target.value;reset()};$('filter').onchange=$('search').oninput=draw
 $('add').onclick=()=>$('file').click()
-$('file').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;e.target.value=''
- try{
- if(f.size>3000000)throw Error()
- let d=JSON.parse(await f.text())
- if(Array.isArray(d)){
- if(!d.length||!d.every(x=>Number.isInteger(x.width)&&x.width>0&&Number.isInteger(x.overflow_px)&&x.overflow_px>=0))throw Error()
- d={scanned:1,measurements:d,issues:d.filter(x=>x.overflow_px).map(x=>({file:f.name,code:'MOBILE',message:'تجاوز بمقدار '+x.overflow_px+' بكسل عند عرض '+x.width+' بكسل'}))}
- }
- if(!Number.isInteger(d.scanned)||d.scanned<0||!Array.isArray(d.issues)||!d.issues.every(x=>['file','code','message'].every(k=>typeof x[k]==='string')))throw Error()
- d.name=f.name;for(const x of d.issues)if(![0,1,2,3].includes(x.status))x.status=0
- db.push(d);idx=db.length-1;$('notice').textContent='';persist();reset()
- }catch{$('notice').textContent='اختَر تقرير DevGuard صالحاً بحجم لا يتجاوز 3 ميغابايت.'}
-}
-$('remove').onclick=()=>{if(idx&&confirm('حذف التقرير من المتصفح؟')){db.splice(idx,1);idx=0;persist();reset()}}
+function addReport(d){db.push(d);idx=db.length-1;$('notice').textContent='';persist();showDemo(false);reset()}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>3000000)throw Error();let d=JSON.parse(await f.text());if(Array.isArray(d)){if(!d.length||!d.every(x=>x&&Number.isInteger(x.width)&&x.width>0&&Number.isInteger(x.overflow_px)&&x.overflow_px>=0))throw Error();d={scanned:1,measurements:d,issues:d.filter(x=>x.overflow_px).map(x=>({file:f.name,code:'MOBILE',message:'Horizontal overflow: '+x.overflow_px+' px at '+x.width+' px'}))}}if(!valid(d))throw Error();d.name=f.name;for(const x of d.issues)if(![0,1,2,3].includes(x.status))x.status=0;addReport(d)}catch{$('notice').textContent=tr('Choose a valid DevGuard report under 3 MB.','اختَر تقرير DevGuard صالحاً بحجم لا يتجاوز 3 ميغابايت.')}}
+const before={"scanned": 1, "issues": [{"file": "before.html", "line": 1, "code": "RTL001", "message": "Check document direction, expected dir=\"rtl\""}, {"file": "before.html", "line": 1, "code": "RTL101", "message": "margin-left → review margin-inline-{start,end}"}, {"file": "before.html", "line": 1, "code": "RTL102", "message": "text-align → review start/end"}]},after={"scanned": 1, "issues": []}
+function demoReport(report,name){const d=JSON.parse(JSON.stringify(report));d.name=name;for(const x of d.issues)x.status=0;addReport(d)}
+$('loadBefore').onclick=()=>demoReport(before,'HTML · before (sample)');$('loadAfter').onclick=()=>demoReport(after,'HTML · after (sample)')
+$('remove').onclick=()=>{if(idx&&confirm(tr('Delete this report from the browser?','حذف التقرير من المتصفح؟'))){db.splice(idx,1);idx=0;persist();reset()}}
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db[idx],null,2)],{type:'application/json'}));a.download='review-'+db[idx].name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-draw()
-</script></html>
+localize();draw()
+</script></body></html>

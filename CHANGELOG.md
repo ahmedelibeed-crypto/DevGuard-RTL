@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Redesigned bilingual review dashboard with dark and light themes.
+- Added interactive before/after sample reports and extended browser regression coverage.
+- Added screenshots, release notes and optional GitHub Pages deployment workflow.
+
 ## 0.3.1
 
 - Prune dependency and build directories before recursively scanning HTML/CSS.

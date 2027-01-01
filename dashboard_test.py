@@ -27,4 +27,15 @@ with sync_playwright() as pw:
     p.set_input_files('#file','examples/phone.json')
     p.wait_for_selector('code:text("MOBILE")')
     assert p.inner_text('#total')=='1'
+    p.click('#demoTab')
+    p.click('#loadBefore')
+    assert p.inner_text('#total')=='3'
+    p.click('#demoTab')
+    p.click('#loadAfter')
+    assert p.inner_text('#total')=='0'
+    p.click('#language')
+    assert p.locator('html').get_attribute('dir')=='rtl'
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.reload()
+    assert p.locator('html').get_attribute('lang')=='ar'
     b.close()

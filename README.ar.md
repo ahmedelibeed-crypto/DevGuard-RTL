@@ -1,4 +1,4 @@
-# DevGuard RTL 0.3.1
+# DevGuard RTL 0.4.0
 Local HTML and CSS direction checks for horizontal layouts. Python 3.10+ with no external dependencies. Apache-2.0.
 ## التشغيل
 من مجلد الأداة شغّل الأوامر التالية واستبدل المسار الأخير بمجلد مشروعك.

@@ -6,14 +6,24 @@ An open-source toolkit for finding common right-to-left layout issues in web int
 
 [![RTL checks](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/actions/workflows/check.yml/badge.svg)](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/actions/workflows/check.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-**Version 0.3.1** · [Arabic documentation](README.ar.md) · [Contributing](CONTRIBUTING.md)
+**Version 0.4.0** · [Arabic documentation](README.ar.md) · [Contributing](CONTRIBUTING.md)
+
+## Try the demo
+
+[Download the project ZIP](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/archive/refs/heads/main.zip) and open `dashboard.html` in your browser. There is no installation or sign-in for the dashboard. Select **Try demo** to compare the example reports (three RTL findings before, zero after). A direct hosted demo can be deployed via the provided Pages workflow once GitHub Pages is enabled.
+
+![DevGuard RTL review dashboard](assets/screenshots/dashboard-desktop.jpg)
+
+![Before and after example](assets/screenshots/demo-desktop.jpg)
+
+[What's new in 0.4.0](docs/release-0.4.0.md)
 
 ## What it does
 
 - Static HTML and CSS checks for document direction, physical positioning and text alignment.
 - TypeScript AST-based checks for React JSX/TSX inline styles and typed CSSProperties.
 - Chromium-based horizontal overflow measurements at 360 and 390 pixels for trusted local static HTML.
-- An Arabic review dashboard with search, filters, manual review states, JSON import/export and local storage.
+- A bilingual English/Arabic review dashboard with search, filters, manual review states, JSON import/export and local storage.
 
 ## Quick start
 
@@ -74,3 +84,11 @@ GitHub Actions is configured to run checks on pushes, pull requests, manual disp
 ## License
 
 [Apache License 2.0](LICENSE).
+
+## Project focus
+
+RTL · Arabic web development · i18n · React · TypeScript · CSS · accessibility review · developer tools · open source. DevGuard checks selected layout issues and is not a full accessibility audit.
+
+## Try it in a real project
+
+We welcome reproducible reports and feedback about real layouts. Share a minimal sanitized HTML/CSS or JSX example in [Issues](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/issues), with expected behavior and scanner findings. Do not share private data or project secrets.
