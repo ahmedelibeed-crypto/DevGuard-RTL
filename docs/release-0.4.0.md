@@ -7,6 +7,8 @@
 - Browser regression coverage now includes the language switch and sample reports.
 
 ## Try it
+[Open the live demo](https://devguard-rtl-demo.ahmed-elobaid.chatgpt.site).
+
 Download dashboard.html and assets/logo.png with the same relative path, or download the repository ZIP, extract it, and open dashboard.html in a browser. Select **Try demo**.
 
 ## Verification

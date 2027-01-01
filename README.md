@@ -10,7 +10,9 @@ An open-source toolkit for finding common right-to-left layout issues in web int
 
 ## Try the demo
 
-[Download the project ZIP](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/archive/refs/heads/main.zip) and open `dashboard.html` in your browser. There is no installation or sign-in for the dashboard. Select **Try demo** to compare the example reports (three RTL findings before, zero after). A direct hosted demo can be deployed via the provided Pages workflow once GitHub Pages is enabled.
+[**Try Demo — open the live dashboard**](https://devguard-rtl-demo.ahmed-elobaid.chatgpt.site) · No account or install required.
+
+[Download the project ZIP](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/archive/refs/heads/main.zip) and open `dashboard.html` in your browser. There is no installation or sign-in for the dashboard. Select **Try demo** to compare the example reports (three RTL findings before, zero after). The hosted demo is also available above. The optional GitHub Pages workflow can deploy a GitHub-hosted mirror once Pages is enabled.
 
 ![DevGuard RTL review dashboard](assets/screenshots/dashboard-desktop.jpg)
 
