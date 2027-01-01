@@ -9,39 +9,38 @@ permissions:
   contents: read
 jobs:
   check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - run: node cli.cjs examples/after.html --strict
+      - run: node cli.cjs dashboard.html --strict
+      - run: npm pack --dry-run
+  browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v
-      - run: python3 guard.py examples/after.html --strict
-      - run: |
-          python3 guard.py examples/before.html > report.json
-          python3 -c "import json; assert len(json.load(open('report.json'))['issues']) == 3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: npm ci --ignore-scripts
-      - run: node --test react.test.cjs
+      - run: npm run build
+      - run: python3 -m unittest -v
       - run: python3 -m pip install playwright && python3 -m playwright install --with-deps chromium
       - run: python3 mobile.py examples/after.html
       - run: python3 -c "from mobile import measure; assert [r['overflow_px'] for r in measure('examples/mobile.html')] == [20,0]"
       - run: python3 dashboard_test.py
-      - run: python3 guard.py dashboard.html --strict
-  release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Publish tested 0.4.0 release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v0.4.0 --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            echo "Release v0.4.0 already exists."
-          else
-            gh release create v0.4.0 --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title "DevGuard RTL 0.4.0" --notes-file docs/release-0.4.0.md
-          fi
+      - run: python3 browser_test.py

@@ -1,0 +1,39 @@
+name: Release approved version
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Already-created, approved version tag (not v0.4.0)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run build && npm test
+      - name: Validate reviewed tag and version
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$RELEASE_TAG" != v0.4.0
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          git rev-parse --verify "refs/tags/$RELEASE_TAG"
+          git merge-base --is-ancestor "refs/tags/$RELEASE_TAG" origin/main
+      - name: Publish approved release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: gh release create "$RELEASE_TAG" --verify-tag --title "DevGuard RTL $RELEASE_TAG" --notes-file "docs/release-${RELEASE_TAG#v}.md"

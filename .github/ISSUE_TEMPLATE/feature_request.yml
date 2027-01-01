@@ -1,0 +1,16 @@
+name: Feature request
+description: Request an improvement tied to a real layout
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and sanitized real-world example
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Desired behavior and known intentional exceptions
+    validations:
+      required: true
