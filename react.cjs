@@ -40,7 +40,7 @@ if(require.main===module){
  function walk(f){
   const stat=fs.lstatSync(f)
   if(stat.isDirectory()){
-   for(const name of fs.readdirSync(f)) if(!['node_modules','.git','dist','build','.next'].includes(name)) walk(path.join(f,name))
+   for(const name of fs.readdirSync(f)) if(!['node_modules','.git','dist','build','.next','coverage','.venv'].includes(name)) walk(path.join(f,name))
   }else if(stat.isFile()&&/\.(js|jsx|ts|tsx)$/i.test(f)&&!f.endsWith('.d.ts')){
    report.scanned++
    report.issues.push(...check(f,fs.readFileSync(f,'utf8')))

@@ -6,7 +6,7 @@ An open-source toolkit for finding common right-to-left layout issues in web int
 
 [![RTL checks](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/actions/workflows/check.yml/badge.svg)](https://github.com/ahmedelibeed-crypto/DevGuard-RTL/actions/workflows/check.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-**Version 0.3.0** · [Arabic documentation](README.ar.md) · [Contributing](CONTRIBUTING.md)
+**Version 0.3.1** · [Arabic documentation](README.ar.md) · [Contributing](CONTRIBUTING.md)
 
 ## What it does
 

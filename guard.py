@@ -1,5 +1,5 @@
 """DevGuard RTL • static review of horizontal HTML/CSS layouts."""
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,20 +44,35 @@ def scan(path):
     parser.close()
     return parser.issues
 
+SKIP_DIRS = {'.git', 'node_modules', 'dist', 'build', '.venv', '.next', 'coverage'}
+SUPPORTED = {'.html', '.htm', '.css'}
+
+def iter_files(root):
+    # Prune dependency and generated directories before walking their contents.
+    if root.is_symlink():
+        return
+    if root.is_file():
+        if root.suffix.lower() in SUPPORTED:
+            yield root
+        return
+    for directory, dirs, names in os.walk(root, followlinks=False):
+        parent = Path(directory)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not (parent / d).is_symlink())
+        for name in sorted(names):
+            f = parent / name
+            if f.suffix.lower() in SUPPORTED and not f.is_symlink() and f.is_file():
+                yield f
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path)
     p.add_argument('--strict',action='store_true')
     args=p.parse_args()
     root=args.root
-    files=[root] if root.is_file() else sorted(root.rglob('*'))
+    files=iter_files(root)
     report=dict(scanned=0,issues=[])
     for f in files:
         rel=f.relative_to(root) if f!=root else Path(f.name)
-        if f.suffix.lower() not in ('.html','.htm','.css') or f.is_symlink() or not f.is_file():
-            continue
-        if set(rel.parts)&{'.git','node_modules','dist','build','.venv'}:
-            continue
         report['scanned']+=1
         for line,code,message in scan(f):
             report['issues'].append(dict(file=str(rel),line=line,code=code,message=message))
