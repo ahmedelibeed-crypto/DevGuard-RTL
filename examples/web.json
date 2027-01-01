@@ -1,0 +1,23 @@
+{
+  "scanned": 3,
+  "issues": [
+    {
+      "file": "before.html",
+      "line": 1,
+      "code": "RTL001",
+      "message": "Check document direction, expected dir=\"rtl\""
+    },
+    {
+      "file": "before.html",
+      "line": 1,
+      "code": "RTL101",
+      "message": "margin-left → review margin-inline-{start,end}"
+    },
+    {
+      "file": "before.html",
+      "line": 1,
+      "code": "RTL102",
+      "message": "text-align → review start/end"
+    }
+  ]
+}

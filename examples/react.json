@@ -1,0 +1,23 @@
+{
+  "scanned": 1,
+  "issues": [
+    {
+      "file": "examples/App.tsx",
+      "line": 1,
+      "code": "RTL001",
+      "message": "Review document direction"
+    },
+    {
+      "file": "examples/App.tsx",
+      "line": 1,
+      "code": "RTL101",
+      "message": "paddingLeft → review logical inline properties"
+    },
+    {
+      "file": "examples/App.tsx",
+      "line": 1,
+      "code": "RTL102",
+      "message": "Review start/end"
+    }
+  ]
+}

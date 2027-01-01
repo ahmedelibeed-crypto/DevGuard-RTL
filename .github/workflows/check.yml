@@ -1,0 +1,28 @@
+name: RTL checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - run: python3 guard.py examples/after.html --strict
+      - run: |
+          python3 guard.py examples/before.html > report.json
+          python3 -c "import json; assert len(json.load(open('report.json'))['issues']) == 3"
+      - run: npm ci --ignore-scripts
+      - run: node --test react.test.cjs
+      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps chromium
+      - run: python3 mobile.py examples/after.html
+      - run: python3 -c "from mobile import measure; assert [r['overflow_px'] for r in measure('examples/mobile.html')] == [20,0]"
+      - run: python3 dashboard_test.py
+      - run: python3 guard.py dashboard.html --strict
