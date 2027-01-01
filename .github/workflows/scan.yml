@@ -1,0 +1,52 @@
+name: Reusable DevGuard RTL static scan
+on:
+  workflow_call:
+    inputs:
+      path:
+        type: string
+        default: '.'
+      strict:
+        type: boolean
+        default: true
+      config:
+        type: string
+        default: ''
+      scanner-ref:
+        type: string
+        required: true
+        description: 'Exact reviewed DevGuard commit SHA'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@v4
+        with:
+          repository: ahmedelibeed-crypto/DevGuard-RTL
+          ref: ${{ inputs.scanner-ref }}
+          persist-credentials: false
+          path: scanner
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: scanner
+      - name: Scan project without executing its code
+        env:
+          SCAN_PATH: ${{ inputs.path }}
+          STRICT: ${{ inputs.strict }}
+          CONFIG: ${{ inputs.config }}
+        shell: bash
+        run: |
+          for candidate in "$SCAN_PATH" "$CONFIG"; do
+            case "$candidate" in /*|../*|*/../*|*/..|..) echo "Path must remain in project"; exit 2;; esac
+          done
+          args=()
+          if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+          if [ -n "$CONFIG" ]; then args+=(--config "project/$CONFIG"); fi
+          node scanner/cli.cjs "project/$SCAN_PATH" "${args[@]}"

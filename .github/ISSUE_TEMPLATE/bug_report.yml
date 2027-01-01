@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible incorrect or missed finding
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal sanitized code
+      description: Do not include proprietary code, credentials or personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual result and rule code
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: DevGuard version, OS, Node version, CLI or browser
+    validations:
+      required: true

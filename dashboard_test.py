@@ -11,7 +11,7 @@ with sync_playwright() as pw:
             p.click('#theme')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
     p.set_input_files('#file','examples/web.json')
-    p.wait_for_function('document.querySelector("#project").value==="1"')
+    p.wait_for_function('()=>document.querySelector("#project").value==="1"')
     p.locator('article select').first.select_option('2')
     p.reload()
     p.select_option('#project','1')

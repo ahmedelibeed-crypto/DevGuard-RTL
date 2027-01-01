@@ -16,3 +16,9 @@
 
 - Add the local review dashboard, React/TypeScript analyzer and mobile overflow checks.
 - Add bilingual documentation and CI.
+
+## 0.5.0 (unreleased)
+- Shared HTML/CSS/React analyzer and unified CLI; confidence, reason, suggestion and exceptions.
+- Live Scan preview, practical direction comparison, benchmark and browser checks.
+- Reusable CI and explicit release workflow; pilot and security documentation.
+- Optional RTL104 static utility-token review.

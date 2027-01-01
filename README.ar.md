@@ -1,45 +1,81 @@
-# DevGuard RTL 0.4.0
-Local HTML and CSS direction checks for horizontal layouts. Python 3.10+ with no external dependencies. Apache-2.0.
-## التشغيل
-من مجلد الأداة شغّل الأوامر التالية واستبدل المسار الأخير بمجلد مشروعك.
-```sh
-python -m unittest -v
-python guard.py examples/before.html
-python guard.py examples/after.html --strict
-python guard.py ../my-college > report.json
-```
-The JSON report identifies files, lines and review suggestions. Strict mode exits 1 for findings. Empty input exits 2. Use UTF-8. No data is sent.
-## حدود الفحص
-- RTL001 يراجع اتجاه الصفحة عند تحديد لغة عربية أو فارسية أو عبرية أو أردية في عنصر html.
-- RTL101 يراجع الهوامش والحشو والحدود والتموضع الجانبي. RTL102 يراجع محاذاة النص.
-- في العربية تبدأ القراءة من اليمين. اختر start لبداية السطر وend لنهايته. قد يكون تثبيت العنصر على جهة محددة مقصوداً.
-- الفحص تقريبي وقد ينتج إنذارات خاطئة أو يفوت حالات. ملف guard.py لا يشغّل المتصفح ولا يفسر JSX أو TSX أو الأنماط الديناميكية. رقم السطر للنمط المضمن يشير إلى بداية الوسم.
-- يتجاهل المجلدات المعتادة للبناء والتبعيات. لا ترفع تقريراً يتضمن مسارات خاصة.
-## Contributing
-Open a minimal reproducible case with expected and actual output. Remove private content. Include a regression test and an example that should pass. Run the commands above before requesting review.
+# DevGuard RTL — معاينة تطوير 0.5.0
 
-## React & TypeScript
+أداة مفتوحة المصدر لمراجعة مشاكل الاتجاه RTL في العربية والفارسية والعبرية والأردية والمشاريع متعددة اللغات. هذه نسخة تطوير غير منشورة، ونسخة الديمو العامة 0.4.0 لم تتغير. [English](README.md)
+
+## البداية السريعة
+
+ثبّت Node.js 22.12 أو أحدث وGit، ثم من مجلد نسخة التطوير:
+
 ```sh
 npm ci --ignore-scripts
-node --test react.test.cjs
-node react.cjs examples --strict
+node cli.cjs examples/before.html --format text
+node cli.cjs path/to/project --strict
 ```
-استبدل examples بمجلد التطبيق. المثال يحتوي عمداً على ثلاثة تنبيهات. يفحص المحلل بنية JSX وTSX والأنماط المكتوبة مباشرة أو المعرّفة بنوع CSSProperties في JS وTS. لا يحل قيم المتغيرات أو خصائص الانتشار ولا يتحقق من صحة الأنواع.
-## قياس العرض
+
+لتثبيت الأمر محلياً دون نشره في npm:
+
 ```sh
+npm pack
+npm install -g ./devguard-rtl-0.5.0.tgz
+devguard-rtl path/to/project --strict
+```
+
+نتيجة حقيقية من المثال:
+
+```text
+before.html:1:46 RTL101 warning margin-left is physical
+```
+
+يفحص الأمر ملفات HTML/CSS وJS/JSX وTS/TSX في تقرير موحد. يحتوي كل تنبيه على الملف النسبي والسطر والعمود ورمز القاعدة والشدة والثقة والسبب والاقتراح والاستثناء. الأعمدة في HTML المشفر بالكيانات قد تكون تقريبية.
+
+- `--tailwind`: اختيارياً، مراجعة فئات Tailwind الاتجاهية الثابتة بثقة منخفضة.
+- `--strict`: يفشل برمز 1 عند وجود تنبيه مراجعة، و2 عند خطأ قراءة أو تحليل.
+- `--format json|text`: JSON افتراضياً أو تقرير نصي.
+- `--exclude path`: مسار نسبي حرفي لملف أو مجلد، قابل للتكرار وليس glob.
+- `--config rules.json`: مثال `{"disabledRules":["RTL103"]}`.
+- رمز 0: اكتمل الفحص؛ 1: توجد تنبيهات مع strict؛ 2: لا ملفات مدعومة أو خطأ.
+- يتجاوز مجلدات البناء والتبعيات والروابط الرمزية؛ ترميز UTF-8 وحد ملف 2 MB.
+
+## الفحص المباشر والديمو
+
+```sh
+npm run build
+python -m http.server 8000
+```
+
+افتح http://localhost:8000/dashboard.html، ثم اختر **فحص مباشر** والصق HTML/CSS أو JSX/TSX حتى 100 ألف حرف. تظهر نتائج فعلية مع فتح تفاصيل كل تنبيه ونسخ الاقتراح وتنزيل التقرير. لا يتم تشغيل الكود الملصق أو إرساله أو حفظه. يمكن استيراد التقارير في لوحة المراجعة؛ حالات المراجعة تُحفظ محلياً، ويجب مراجعة التقارير قبل مشاركتها.
+
+المثال العربي الجديد يعرض 8 تنبيهات قبل التصحيح و0 بعده في اتجاه RTL. في LTR يظهر تنبيه إضافي متوقع بسبب تبديل الاتجاه عمداً للصفحة العربية. يبقى المثال الأصلي 3/0 للاختبار الرجعي.
+
+## القواعد والحدود
+
+| الرمز | ما يراجعه | الاستثناء |
+|---|---|---|
+| RTL001 | اتجاه اللغة RTL | العزل المقصود أو اتجاه المستند المقصود |
+| RTL101 | الخصائص الفيزيائية والزوايا | الخرائط والرسوم والتحكم الثابت |
+| RTL102 | محاذاة النص والطفو وclear | محاذاة فيزيائية مقصودة |
+| RTL103 | بعض الاختصارات غير المتناظرة | المسافات المتماثلة أو الفيزيائية عمداً |
+| RTL104 | مراجعة اختيارية لفئات Tailwind | تسمية مخصصة أو تموضع مقصود |
+| PARSE | أخطاء التحليل | صيغة ناقصة أو غير مدعومة |
+
+راجع اقتراح البداية والنهاية حسب التصميم. يمكن استثناء تصريح CSS مقصود بتعليق يسبقه مثل `/* devguard-ignore physical map coordinate */`. يعتمد المحرك على PostCSS وparse5 وTypeScript AST. يدعم الأنماط المباشرة وCSSProperties وبعض الثوابت المحلية والانتشار والاستيرادات المحلية البسيطة في CLI. لا يدعم كل الأنماط الديناميكية أو CSS-in-JS أو aliases أو ربط ملفات المشروع في المتصفح، ولا يشغّل الكود. لا تُعد النتائج تدقيقاً كاملاً للوصولية أو صحة التصميم.
+
+## CI وقياس الموبايل
+
+مثال GitHub Actions قابل لإعادة الاستخدام موضح في [README بالإنجليزية](README.md#continuous-integration-after-branch-is-available). يلزم SHA حقيقي مراجع بعد رفع الفرع.
+
+```sh
+npm test
+python -m unittest -v
 python -m pip install playwright
 python -m playwright install chromium
-python mobile.py examples/mobile.html
 python mobile.py examples/after.html
-```
-استخدم صفحات HTML محلية موثوقة. القياس بعرض 360 و390 بكسل في Chromium مع تعطيل JavaScript والاتصال الخارجي. يقيس تجاوز عرض المستند فقط. لا يشغّل تطبيقات React الديناميكية. يرجع 1 عند التجاوز. يمكن تحديد مسار المتصفح عبر CHROMIUM_PATH.
-
-## لوحة المراجعة
-افتح dashboard.html في متصفح يدعم JavaScript. تعرض اللوحة عند البدء مثال React. جرّب استيراد examples/web.json أو examples/phone.json. لكل تقرير قائمة مستقلة وحالات مراجعة يدوية. اختر اسماً يميز المشروع عند إنشاء التقرير.
-```sh
-python guard.py ../my-college > college-web.json
-node react.cjs ../my-college > college-react.json
-python mobile.py examples/mobile.html > phone.json
 python dashboard_test.py
+python browser_test.py
 ```
-يقتصر الاستيراد على 3 ميغابايت للتقرير. يُحفظ سجل المراجعة محلياً حسب دعم المتصفح للتخزين. عند مشاركة جهاز أو التعامل مع مسارات حساسة احذف التقارير بعد التصدير. لا تنفذ اللوحة الفحص بنفسها.
+
+فحص الموبايل اختياري للمطور، ويقيس تجاوز العرض في HTML محلي موثوق عند 360 و390 بكسل، دون تشغيل JavaScript أو اتصال خارجي. لا يقيس تطبيق React أثناء التشغيل.
+
+## الدقة والتجربة
+
+[نتائج مجموعة الاختبار](docs/BENCHMARK.md) · [خطة تجربة المطورين](docs/PILOT.md) · [الأمان](SECURITY.md). [سياسة الاختبارات الخاصة](docs/SELF_TEST.md). لا يوجد ادعاء بمستخدمين خارجيين أو قبول برنامج دعم. الرخصة Apache-2.0.
