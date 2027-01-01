@@ -21,11 +21,11 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           path: project
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ahmedelibeed-crypto/DevGuard-RTL
           ref: ${{ inputs.scanner-ref }}
